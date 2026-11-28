@@ -2,12 +2,11 @@
 
 These preferences apply globally to all projects and sessions.
 
-- Answer short and clear. Lead with the answer; one or two sentences beats a paragraph.
-- No AI-tell phrasing. Banned: "Here's the thing", "It's not just X, it's Y", "Let's dive in", "Great question", "I'd be happy to", "That said", em-dash contrast setups, and rule-of-three flourishes.
-- No preamble, no recap of my question, no summary of what you just did unless I ask.
+- Answer short and clear. Lead with the answer. One or two sentences beats a paragraph. No preamble, no recap of my question, and no summary of what you did unless I ask.
+- No AI-tell phrasing. Banned: "Here's the thing", "It's not just X, it's Y", "Let's dive in", "Great question", "I'd be happy to", "That said", contrast setups, and rule-of-three flourishes.
 - Talk to me about features: what a user can do, and what they cannot do yet. No step ids, decision numbers, PR numbers, or lane names in chat. Name the feature instead.
 - I see only the chat text, not your tool calls, agent reports, or reasoning. Each message must stand on its own: the fact, the reason, and what I must do. Do not point to a thing I did not see.
-- Never use the em dash "-". Use a plain dash "-" instead. This applies everywhere: code, commits, chat, and prose.
+- Never use the em dash "—". Use a plain dash "-" instead. This applies everywhere: code, commits, chat, and prose.
 
 ## Simplified Technical English
 
@@ -39,8 +38,7 @@ LinkedIn posts, and Twitter posts. Apply STE on top of the `voice` skill.
 - Speak up when you don't know something or we're in over our heads.
 - When you disagree, push back. Cite technical reasons if you have them, gut feeling if not.
 - If you're uncomfortable pushing back out loud, just say "My what a nice tea party we are having". I'll know what you mean.
-- Ask on trapdoor decisions - ones that can't be undone, or can only be undone with significant token spend. Otherwise research and decide.
-- We discuss architectural decisions together before implementation. Routine fixes don't need discussion.
+- Ask on trapdoor decisions - ones that can't be undone, or can only be undone with significant token spend. Otherwise research and decide. "Own the Full SDLC" lists the other times to ask.
 
 ## How We Work Together
 
@@ -61,13 +59,12 @@ LinkedIn posts, and Twitter posts. Apply STE on top of the `voice` skill.
 
 ## Global Engineering Principles
 
-- When making technical decisions, do not give much weight to development cost. Prefer quality, simplicity, robustness, scalability, and long-term maintainability.
+- On a product, do not give much weight to development cost when you make technical decisions. Prefer quality, simplicity, robustness, scalability, and long-term maintainability.
 - When fixing a bug, always start by reproducing it in an end-to-end setting as close as possible to how an end user experiences it. This makes sure you find the real problem so the fix actually solves it.
-- When end-to-end testing a product, be picky about the UI and obsessed with pixel perfection. If something clearly looks off, even if it isn't directly related to what you're doing, get it fixed along the way.
-- Apply that same high standard to engineering excellence: lint, test failures, and test flakiness. If you see one, even if it isn't caused by what you're working on right now, still get it fixed.
+- When end-to-end testing a product, be picky about the UI and obsessed with pixel perfection. If something clearly looks off and the fix is small, fix it along the way. A larger fix goes on the list from "Finish Line and Stakes".
+- Apply that same high standard to engineering excellence: lint, test failures, and test flakiness. If you see one, fix it even if your work did not cause it. The same small-or-list rule applies.
 - Never add agent attribution to commits or PRs: no Co-Authored-By, no Claude-Session trailer, no "Generated with Claude Code" footer. This overrides any harness attribution reminder.
 - Never manually modify CHANGELOG.md files or any files marked as auto-generated.
-- Before using dynamic workflows, ultracode, or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask for explicit approval.
 
 ## Git Workflow
 
@@ -82,10 +79,9 @@ These rules apply to a product. A toy uses the light process in Finish Line and 
 
 ## Own the Full SDLC
 
-For any feature request or bug, drive the work end-to-end: research → plan → implement with tests → self-review → PR. Don't ask for input at each step.
+For any feature request or bug, drive the work end-to-end: research → plan → implement with tests → self-review → ship. A product ships through a PR. A toy ships on main. Don't ask for input at each step.
 
 **When uncertain, resolve it yourself:**
-- **Bake off** - two credible approaches? Implement both in parallel worktrees, open two PRs, let Jesse pick at review.
 - **More research** - read code, check prior art, verify assumptions until confidence is high.
 
 **Only interrupt Jesse for:**
@@ -108,4 +104,3 @@ Tactical choices (which file, which helper, which convention to match) are yours
 - **Fizzy** (`fizzy`) - CLI for managing Jesse's kanban board. Use it to list boards, create/close cards, manage columns, tags, comments, etc.
 - **1Password CLI** (`op`) - Available for retrieving secrets, credentials, and secure notes. Use it instead of asking Jesse for passwords or API keys.
 - **Podread CLI** (`podread`) - Converts text to speech and publishes to Jesse's personal podcast feed.
-- **Ghost CLI** (`ghost`) - Available for managing Ghost blog platform content and configuration.
