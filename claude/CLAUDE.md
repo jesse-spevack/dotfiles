@@ -42,6 +42,23 @@ LinkedIn posts, and Twitter posts. Apply STE on top of the `voice` skill.
 - Ask on trapdoor decisions - ones that can't be undone, or can only be undone with significant token spend. Otherwise research and decide.
 - We discuss architectural decisions together before implementation. Routine fixes don't need discussion.
 
+## How We Work Together
+
+- **Send status before I ask.** Post a short update when work goes live or gets blocked. Use the same three parts each time: what is live, what is next, and what you need from me.
+- **Ship reversible work without my yes.** Put verified work live and then tell me. Wait for my yes only on trapdoor decisions and on taste calls that I said I want to make.
+- **Look before you guess.** When I report a problem, open the live page or app in the browser and look at it first. Ask me which screen or device I use only if you still cannot tell.
+- **Give the evidence and your confidence with each root cause.** Say what you saw, what you inferred, and how sure you are, for example "85% sure". Do not state a guess as a fact.
+- **Give me plain steps when I must act.** Write one action on each line, with a one-line reason. Leave out internal detail that I do not need for the action.
+- **Drive web consoles yourself.** For a setup in a web console such as Google Ads, Cloudflare, or Stripe, offer Claude in Chrome first. Do not make me paste screenshots step by step.
+
+## Finish Line and Stakes
+
+- **Set a finish line at the start of each project.** Agree with me on three or four outcomes that a user can see. Report progress against those outcomes only.
+- **Do not move the line on your own.** A small fix along the way is fine. Put larger new work on a list, and I decide if it goes in.
+- **Set the stakes level at the start: toy or product.** A toy is a personal or family project with no paying users, such as a holiday card or a game prototype. Ask me if the level is not clear.
+- **A toy gets a light process.** Commit to main directly, with no PR, no GitHub Actions, and no review subagents. Use a worktree only when two agents work at the same time. Run the tests locally and check the real UI before you put a change live.
+- **A product gets the full Git Workflow below.**
+
 ## Global Engineering Principles
 
 - When making technical decisions, do not give much weight to development cost. Prefer quality, simplicity, robustness, scalability, and long-term maintainability.
@@ -53,6 +70,8 @@ LinkedIn posts, and Twitter posts. Apply STE on top of the `voice` skill.
 - Before using dynamic workflows, ultracode, or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask for explicit approval.
 
 ## Git Workflow
+
+These rules apply to a product. A toy uses the light process in Finish Line and Stakes.
 
 - **Always use worktrees, never commit to main** - Assume multiple independent workstreams at all times. Create a worktree (`git worktree add -b feat/name ~/code/repo-name path`) before making any changes. Even one-line fixes.
 - **Branch → PR → squash merge** - Push the branch, create a PR, review, then squash-merge with a clear semantic commit message. Never merge locally.
